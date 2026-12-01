@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "name": "api-mantenimiento",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"],
+  "collections": {
+    "health": {
+      "path": "Health.yml"
+    },
+    "categorias": {
+      "path": "Categorias.yml"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+variables:
+  - name: baseUrl
+    value: http://localhost:3000
+  - name: categoriaId
+    value: 1
+  - name: nombre
+    value: "Tecnología"
+  - name: descripcion
+    value: "Categoria de tecnología y gadgets"
+  - name: nombreActualizar
+    value: "Tecnología Actualizada"
+  - name: descripcionActualizar
+    value: "Categoria actualizada de tecnología"

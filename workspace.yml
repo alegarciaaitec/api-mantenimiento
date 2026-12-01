@@ -1,0 +1,21 @@
+name: api-mantenimiento
+description: API de mantenimiento con NestJS - YML Format (v3.1+)
+type: collection
+# Explicitly point to the YML collection folder (Bruno v3.1+ format)
+# Old BRU format in bruno/ folder is deprecated but still supported
+collections:
+  - health:
+      path: bruno-collection/Health.yml
+      format: yaml
+  - categorias:
+      path: bruno-collection/Categorias.yml
+      format: yaml
+environments:
+  - local:
+      filename: bruno-collection/environments/local.yml
+      format: yaml
+# Deprecated BRU format collection (still supported but not auto-detected)
+# To avoid migration prompts, keep this folder or remove it if not needed
+legacy_bruno_folder:
+  enabled: false
+  path: bruno/
