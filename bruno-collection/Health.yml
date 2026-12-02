@@ -1,0 +1,14 @@
+name: Health
+description: ''
+folders: []
+requests:
+  - name: Health check
+    collection: health
+    method: GET
+    url: '{{baseUrl}}/health'
+    auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false

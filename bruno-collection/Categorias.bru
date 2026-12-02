@@ -1,0 +1,56 @@
+meta {
+  name: Categorias
+  type: http
+  seq: 2
+}
+
+# GET /categorias - Listar todas las categorías
+get {
+  url: {{baseUrl}}/categorias
+  body: none
+  auth: inherit
+}
+
+# GET /categorias/:id - Obtener una categoría por ID
+get {
+  url: {{baseUrl}}/categorias/{{categoriaId}}
+  body: none
+  auth: inherit
+}
+
+# POST /categorias - Crear una nueva categoría
+post {
+  url: {{baseUrl}}/categorias
+  body {
+    json({
+      nombre: {{nombre}},
+      descripcion: {{descripcion}}
+    })
+  }
+  auth: inherit
+}
+
+# PATCH /categorias/:id - Actualizar una categoría
+patch {
+  url: {{baseUrl}}/categorias/{{categoriaId}}
+  body {
+    json({
+      nombre: {{nombreActualizar}},
+      descripcion: {{descripcionActualizar}}
+    })
+  }
+  auth: inherit
+}
+
+# DELETE /categorias/:id - Eliminar una categoría
+delete {
+  url: {{baseUrl}}/categorias/{{categoriaId}}
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

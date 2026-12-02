@@ -1,0 +1,22 @@
+meta {
+  name: Actualizar categoria
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/categorias/{{categoriaId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Tecnología Actualizada",
+    "descripcion": "Categoria actualizada de tecnología"
+  }
+}
+settings {
+  encodeUrl: true
+  timeout: 0
+}

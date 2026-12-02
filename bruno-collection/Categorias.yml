@@ -1,0 +1,68 @@
+name: Categorias
+description: ''
+folders: []
+requests:
+  - name: List categories
+    collection: categorias
+    method: GET
+    url: '{{baseUrl}}/categorias'
+    auth: inherit
+
+  - name: Get category by ID
+    collection: categorias
+    method: GET
+    url: '{{baseUrl}}/categorias/{{categoriaId}}'
+    auth: inherit
+
+  - name: Create category
+    collection: categorias
+    method: POST
+    url: '{{baseUrl}}/categorias'
+    auth: inherit
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              nombre:
+                type: string
+                description: Nombre de la categoría
+              descripcion:
+                type: string
+                description: Descripción de la categoría (opcional)
+          example:
+            nombre: Tecnología
+            descripcion: Categoria de tecnología y gadgets
+
+  - name: Update category
+    collection: categorias
+    method: PATCH
+    url: '{{baseUrl}}/categorias/{{categoriaId}}'
+    auth: inherit
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              nombre:
+                type: string
+                description: Nombre actualizado de la categoría
+              descripcion:
+                type: string
+                description: Descripción actualizada (opcional)
+          example:
+            nombre: Tecnología Actualizada
+            descripcion: Categoria actualizada de tecnología
+
+  - name: Delete category
+    collection: categorias
+    method: DELETE
+    url: '{{baseUrl}}/categorias/{{categoriaId}}'
+    auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
