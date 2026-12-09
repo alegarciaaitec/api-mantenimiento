@@ -1,14 +1,29 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateCategoriaDto } from './dto/create-categoria.dto.js';
 import { UpdateCategoriaDto } from './dto/update-categoria.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { Prisma } from '../generated/prisma/client.js';
 
 @Injectable()
 export class CategoriasService {
   constructor(private readonly prisma: PrismaService) {}
 
-  create(dto: CreateCategoriaDto) {
-    return this.prisma.categoria.create({ data: dto });
+  async create(dto: CreateCategoriaDto) {
+    try {
+      return await this.prisma.categoria.create({ data: dto });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Ya existe una categoría con ese nombre');
+      }
+      throw error;
+    }
   }
 
   findAll() {
