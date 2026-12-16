@@ -17,6 +17,16 @@ enum EstadoEquipo {
   EN_MANTENIMIENTO
 }
 
+enum TipoMantenimiento {
+  PREVENTIVO
+  CORRECTIVO
+}
+
+enum EstadoMantenimiento {
+  ABIERTO
+  CERRADO
+}
+
 model Categoria {
   id           Int @id @default(autoincrement())
   nombre       String @unique
@@ -27,16 +37,35 @@ model Categoria {
 }
 
 model Equipo {
-  id           Int @id @default(autoincrement())
-  codigo       String @unique
-  nombre       String
-  marca        String?
-  ubicacion    String?
-  estado       EstadoEquipo @default(OPERATIVO)
-  categoriaId   Int
-  categoria    Categoria @relation(fields: [categoriaId], references: [id])
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id             Int @id @default(autoincrement())
+  codigo         String @unique
+  nombre         String
+  marca          String?
+  ubicacion      String?
+  estado         EstadoEquipo @default(OPERATIVO)
+  categoriaId    Int
+  categoria      Categoria @relation(fields: [categoriaId], references: [id])
+  matenimientos  Mantenimiento[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@index([categoriaId])
+}
+
+model Mantenimiento {
+  id             Int @id @default(autoincrement())
+  equipoId       Int
+  equipo         Equipo @relation(fields: [equipoId], references: [id])
+  tipo           TipoMantenimiento
+  descripcion    String
+  estado         EstadoMantenimiento @default(ABIERTO)
+  costo          Decimal? @db.Decimal(10, 2)
+  observaciones  String?
+  fechaInicio    DateTime @default(now())
+  fechaCierre    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([equipoId])
+  @@index([estado])
 }
