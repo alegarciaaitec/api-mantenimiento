@@ -6,10 +6,13 @@ import { CategoriasModule } from './categorias/categorias.module.js';
 import { EquiposModule } from './equipos/equipos.module.js';
 import { MantenimientosModule } from './mantenimientos/mantenimientos.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     PrismaModule,
     CategoriasModule,
     EquiposModule,
@@ -17,6 +20,6 @@ import { AuthModule } from './auth/auth.module.js';
     AuthModule,
   ],
   controllers: [HealthController],
-  providers: [],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
