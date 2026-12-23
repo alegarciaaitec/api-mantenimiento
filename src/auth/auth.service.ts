@@ -29,6 +29,9 @@ export class AuthService implements OnModuleInit {
 
     if (!email || !password) return;
 
+    const existe = await this.prisma.usuario.findUnique({ where: { email } });
+    if (existe) return;
+
     await this.prisma.usuario.create({
       data: {
         email,

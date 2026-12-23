@@ -3,10 +3,31 @@ import { AppModule } from './app.module.js';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { PrismaExceptionFilter } from './prisma-exception/prisma-exception.filter.js';
+import { ConfigService } from '@nestjs/config';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import compression from 'compression';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.enableShutdownHooks();
+
+  const origenes = (app.get(ConfigService).get<string>('CORS_ORIGIN') ?? '')
+    .split(',')
+    .map((origen) => origen.trim())
+    .filter(Boolean);
+
+  app.set('trust proxy', 1);
+
+  app.useSecurityHeaders();
+
+  app.enableCors({
+    origin: origenes.length ? origenes : false,
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+  });
+
+  app.enableCsrfProtection({ trustedOrigins: origenes });
+
+  app.use(compression());
 
   app.useGlobalPipes(
     new ValidationPipe({
