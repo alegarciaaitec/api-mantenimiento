@@ -10,10 +10,11 @@ import {
 } from '@nestjs/common';
 import { MantenimientosService } from './mantenimientos.service.js';
 import { CreateMantenimientoDto } from './dto/create-mantenimiento.dto.js';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { QueryMantenimientoDto } from './dto/query-mantenimiento.dto.js';
 import { CerrarMantenimientoDto } from './dto/cerrar-mantenimiento.dto.js';
 
+@ApiBearerAuth()
 @ApiTags('Mantenimientos')
 @Controller('mantenimientos')
 export class MantenimientosController {

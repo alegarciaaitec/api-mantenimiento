@@ -27,6 +27,11 @@ enum EstadoMantenimiento {
   CERRADO
 }
 
+enum Rol {
+  ADMIN
+  TECNICO
+}
+
 model Categoria {
   id           Int @id @default(autoincrement())
   nombre       String @unique
@@ -68,4 +73,14 @@ model Mantenimiento {
 
   @@index([equipoId])
   @@index([estado])
+}
+
+model Usuario {
+  id            Int @id @default(autoincrement())
+  email         String @unique
+  nombre        String
+  passwordHash  String
+  rol           Rol @default(TECNICO)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
