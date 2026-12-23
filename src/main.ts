@@ -22,6 +22,7 @@ async function bootstrap() {
     .setTitle('API de Mantenimiento de Equipos')
     .setDescription('API del curso de Frameworks')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
 
   SwaggerModule.setup('docs', app, () =>

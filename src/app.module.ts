@@ -5,6 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import { CategoriasModule } from './categorias/categorias.module.js';
 import { EquiposModule } from './equipos/equipos.module.js';
 import { MantenimientosModule } from './mantenimientos/mantenimientos.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { MantenimientosModule } from './mantenimientos/mantenimientos.module.js'
     CategoriasModule,
     EquiposModule,
     MantenimientosModule,
+    AuthModule,
   ],
   controllers: [HealthController],
   providers: [],
