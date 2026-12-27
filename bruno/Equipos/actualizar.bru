@@ -1,0 +1,25 @@
+meta {
+  name: Actualizar equipo
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/equipos/{{equipoId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "ubicacion": "Planta 2"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
