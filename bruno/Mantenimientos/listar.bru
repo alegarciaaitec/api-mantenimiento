@@ -1,0 +1,27 @@
+meta {
+  name: Listar mantenimientos
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/mantenimientos?page=1&limit=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  page: 1
+  limit: 5
+  ~equipoId: {{equipoId}}
+  ~estado: ABIERTO
+  ~tipo: PREVENTIVO
+}
+
+assert {
+  res.status: eq 200
+}

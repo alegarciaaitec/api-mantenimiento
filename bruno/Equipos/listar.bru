@@ -1,0 +1,27 @@
+meta {
+  name: Listar equipos
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/equipos?page=1&limit=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  page: 1
+  limit: 5
+  ~search: aire
+  ~categoriaId: {{categoriaId}}
+  ~estado: OPERATIVO
+}
+
+assert {
+  res.status: eq 200
+}

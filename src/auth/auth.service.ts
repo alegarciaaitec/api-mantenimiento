@@ -44,7 +44,7 @@ export class AuthService implements OnModuleInit {
   }
 
   async register(dto: RegisterDto) {
-    await this.prisma.usuario.create({
+    return this.prisma.usuario.create({
       data: {
         email: dto.email,
         nombre: dto.nombre,
