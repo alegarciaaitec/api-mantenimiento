@@ -1,6 +1,6 @@
 import {
   IsEmail,
-  IsEmpty,
+  IsNotEmpty,
   IsString,
   MaxLength,
   MinLength,
@@ -11,7 +11,7 @@ export class RegisterDto {
   email: string;
 
   @IsString()
-  @IsEmpty()
+  @IsNotEmpty()
   @MaxLength(80)
   nombre: string;
 
